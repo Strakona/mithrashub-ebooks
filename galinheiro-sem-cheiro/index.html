@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galinheiro Sem Cheiro no Quintal | Mithras HUB</title>
+  <meta name="description" content="Aprenda o manejo de cama seca (maravalha), ventilação cruzada, drenagem contra chuva e ração balanceada para manter o quintal limpo e em paz com a vizinhança." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1020;
+      --surface: #111827;
+      --surface-alt: #0F172A;
+      --border: #1E293B;
+      --cta: #F59E0B;
+      --cta-hover: #FBBF24;
+      --cta-text: #0B1020;
+      --accent: #6366F1;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --success: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.16; letter-spacing: -0.02em; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 56px 0; }
+    .section-alt { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kicker { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .section-header { max-width: 720px; margin-bottom: 32px; }
+    .section-header h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom: 10px; }
+    .section-header p { color: var(--muted); }
+
+    .hero {
+      padding: 36px 0 48px;
+      background: radial-gradient(circle at 80% 10%, rgba(99, 102, 241, 0.16), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(245, 158, 11, 0.10), transparent 45%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .tag-pill {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #C7D2FE;
+      font-size: 0.74rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.85rem, 3.8vw, 2.75rem); margin-bottom: 14px; }
+    .hero h1 span { color: var(--cta-hover); }
+    .hero-sub { font-size: 1rem; color: var(--muted); margin-bottom: 22px; max-width: 560px; }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cta);
+      color: var(--cta-text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.04rem;
+      padding: 15px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .cta-btn:hover { background: var(--cta-hover); transform: translateY(-2px); }
+    .micro-trust { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 0.84rem; color: var(--muted); }
+    .book-mockup {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .book-mockup img { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .book-badge {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      background: rgba(11, 16, 32, 0.92);
+      border: 1px solid var(--cta);
+      color: var(--cta-hover);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .previews-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 960px) { .previews-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .previews-grid { grid-template-columns: 1fr; } }
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-card img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--border); }
+    .preview-caption { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    .preview-caption strong { display: block; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 0.94rem; margin-bottom: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card-num { color: var(--cta-hover); font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+
+    .offer-box {
+      max-width: 660px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 2px solid var(--cta);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(245, 158, 11, 0.14);
+      text-align: center;
+    }
+    .price-anchor { color: var(--muted); font-size: 0.98rem; }
+    .price-anchor s { color: #EF4444; }
+    .price-main { font-size: 3rem; font-weight: 700; color: var(--cta-hover); line-height: 1.1; margin: 8px 0; }
+    .offer-list { list-style: none; margin: 22px auto 26px; display: grid; gap: 10px; text-align: left; max-width: 500px; }
+    .offer-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.94rem; }
+    .check-icon { color: var(--success); font-weight: 700; }
+    .guarantee-pill {
+      margin-top: 16px;
+      display: inline-block;
+      color: var(--success);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .final-cta { text-align: center; padding: 64px 0; background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14), transparent 55%); }
+    .final-cta h2 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); max-width: 680px; margin: 0 auto 22px; }
+
+    footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag-pill mono">GUIA PRÁTICO • 32 PÁGINAS • ENTREGA IMEDIATA NO E-MAIL</span>
+          <h1>Crie galinhas no quintal com <span>zero mau cheiro</span>, sem moscas e colhendo ovos frescos.</h1>
+          <p class="hero-sub">Aprenda o manejo de cama seca (maravalha), ventilação cruzada, drenagem contra chuva e ração balanceada para manter o quintal limpo e em paz com a vizinhança.</p>
+          <a href="https://pay.cakto.com.br/ideyu5x_1460277" class="cta-btn cta-checkout">
+            Quero meu guia agora por R$ 9,90
+          </a>
+          <div class="micro-trust">
+            <span>✓ Entrega imediata no seu e-mail em PDF (32 págs)</span>
+            <span>•</span>
+            <span>✓ Garantia incondicional de 7 dias</span>
+          </div>
+        </div>
+        <div>
+          <div class="book-mockup">
+            <img src="capa.jpg" alt="Capa do guia Galinheiro Sem Cheiro no Quintal" loading="eager" />
+            <div class="book-badge mono">32 PÁGINAS • R$ 9,90</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker mono">VEJA POR DENTRO • PRÉVIAS REAIS DO PDF</span>
+          <h2>Confira páginas reais do guia antes de garantir o seu</h2>
+          <p>Conteúdo direto, diagramado para leitura confortável no celular e com tabelas práticas para aplicar ainda hoje.</p>
+        </div>
+        <div class="previews-grid">
+          <figure class="preview-card"><img src="previews/previa_1.jpg" alt="Pág. 4 • Espaço e Densidade" loading="lazy" /><figcaption class="preview-caption"><strong>Pág. 4 • Espaço e Densidade</strong>Quantas aves cabem por m² e onde posicionar o galinheiro no quintal.</figcaption></figure>
+          <figure class="preview-card"><img src="previews/previa_2.jpg" alt="Pág. 10 • Ração de Postura" loading="lazy" /><figcaption class="preview-caption"><strong>Pág. 10 • Ração de Postura</strong>Alimentação balanceada na medida certa para aumentar a postura de ovos.</figcaption></figure>
+          <figure class="preview-card"><img src="previews/previa_3.jpg" alt="Pág. 16 • Qualidade do Ovo" loading="lazy" /><figcaption class="preview-caption"><strong>Pág. 16 • Qualidade do Ovo</strong>O que a casca e a gema revelam imediatamente sobre a saúde das aves.</figcaption></figure>
+          <figure class="preview-card"><img src="previews/previa_4.jpg" alt="Pág. 22 • Drenagem de Chuva" loading="lazy" /><figcaption class="preview-caption"><strong>Pág. 22 • Drenagem de Chuva</strong>Como evitar lama e umidade ao redor do galinheiro nos dias chuvosos.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker mono">POR QUE ESTE GUIA FUNCIONA</span>
+          <h2>Feito para resolver na prática o que trava você hoje</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card"><div class="card-num mono">01</div><h3>Mau cheiro e reclamação de vizinhos</h3><p>O método de cama seca absorvente neutraliza odores antes mesmo de começarem.</p></article>
+          <article class="card"><div class="card-num mono">02</div><h3>Lama e moscas quando chove</h3><p>Projeto simples de drenagem e cobertura que mantém o piso seco o ano todo.</p></article>
+          <article class="card"><div class="card-num mono">03</div><h3>Galinhas comendo ração e botando pouco</h3><p>Ajuste de iluminação, cálcio, proteína e água limpa para destravar a postura diária.</p></article>
+          <article class="card"><div class="card-num mono">04</div><h3>Desperdício de dinheiro na estrutura</h3><p>Lista enxuta de materiais e medidas seguras por m² para construir sem erro.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker mono">CONTEÚDO COMPLETO • 32 PÁGINAS</span>
+          <h2>O que você recebe imediatamente no seu e-mail</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card"><div class="card-num mono">01</div><h3>M1 • Planejamento & Cama Seca</h3><p>Escolha do local, densidade segura por m² e montagem da cama seca sem cheiro.</p></article>
+          <article class="card"><div class="card-num mono">02</div><h3>M2 • Alimentação Campeã de Ovos</h3><p>Ração de postura, suplemento de cálcio e diagnóstico rápido pela casca do ovo.</p></article>
+          <article class="card"><div class="card-num mono">03</div><h3>M3 • Chuva, Drenagem e Higiene</h3><p>Proteção contra enxurrada, ventilação cruzada e rotina de limpeza de 10 minutos.</p></article>
+          <article class="card"><div class="card-num mono">04</div><h3>M4 • Saúde do Plantel & Prevenção</h3><p>Sinais de alerta, controle natural de parasitas e calendário simples de cuidados.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="offer-box">
+          <span class="kicker mono">OFERTA DE LANÇAMENTO • ACESSO IMEDIATO</span>
+          <p class="price-anchor mono">De <s>R$ 47,00</s> por apenas</p>
+          <div class="price-main mono">R$ 9,90</div>
+          <p style="color: var(--muted); font-size: 0.94rem;">à vista no Pix (ou 1x no cartão) na Cakto</p>
+          <ul class="offer-list">
+            <li><span class="check-icon">✓</span><span>Guia completo <strong>Galinheiro Sem Cheiro no Quintal</strong> em PDF (32 páginas ilustradas)</span></li>
+            <li><span class="check-icon">✓</span><span>Entrega automática no seu e-mail logo após a confirmação</span></li>
+            <li><span class="check-icon">✓</span><span>Acesso vitalício para ler no celular, tablet ou imprimir</span></li>
+            <li><span class="check-icon">✓</span><span>Garantia incondicional de 7 dias: risco zero</span></li>
+          </ul>
+          <a href="https://pay.cakto.com.br/ideyu5x_1460277" class="cta-btn cta-checkout" style="width: 100%;">
+            Garantir meu guia por R$ 9,90
+          </a>
+          <div class="guarantee-pill mono">✓ Garantia incondicional de 7 dias pela Cakto</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta section-alt">
+      <div class="container">
+        <h2>Ovos caipiras frescos todo dia no seu quintal, sem cheiro e sem dor de cabeça.</h2>
+        <a href="https://pay.cakto.com.br/ideyu5x_1460277" class="cta-btn cta-checkout">
+          Baixar agora por R$ 9,90 no Pix
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Mithras HUB • @mithrashub</p>
+    </div>
+  </footer>
+
+  <script>
+    const CAKTO_CHECKOUT_URL = 'https://pay.cakto.com.br/ideyu5x_1460277';
+    (function () {
+      var search = window.location.search || '';
+      var links = document.querySelectorAll('.cta-checkout');
+      links.forEach(function (el) {
+        if (!search) {
+          el.setAttribute('href', CAKTO_CHECKOUT_URL);
+          return;
+        }
+        var sep = CAKTO_CHECKOUT_URL.indexOf('?') === -1 ? '?' : '&';
+        el.setAttribute('href', CAKTO_CHECKOUT_URL + sep + search.replace(/^\?/, ''));
+      });
+    })();
+  </script>
+</body>
+</html>
