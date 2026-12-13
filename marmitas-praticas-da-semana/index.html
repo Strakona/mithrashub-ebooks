@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marmitas Práticas da Semana | Mithras HUB</title>
+  <meta name="description" content="Cozinhe as marmitas da semana inteira em 2 horas, congele sem aguar e economize de R$ 397 a R$ 800 por mês. Guia prático ilustrado de 32 páginas por R$ 9,90." />
+  <meta property="og:title" content="Marmitas Práticas da Semana — Mithras HUB" />
+  <meta property="og:description" content="Cozinhe em 2 horas no domingo e economize o mês todo. Acesso imediato por R$ 9,90." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B1020;
+      --surface: #111827;
+      --surface-alt: #0F172A;
+      --border: #1E293B;
+      --cta: #F59E0B;
+      --cta-hover: #FBBF24;
+      --cta-text: #0B1020;
+      --accent: #6366F1;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --success: #10B981;
+      --danger: #EF4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 16, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cta);
+      box-shadow: 0 0 12px var(--cta);
+    }
+
+    .topbar-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cta);
+      color: var(--cta-text);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .topbar-cta:hover {
+      background: var(--cta-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(99, 102, 241, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(245, 158, 11, 0.12), transparent 40%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding: 72px 0 84px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 56px;
+      }
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #C7D2FE;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.2vw, 3.05rem);
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--cta-hover);
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 590px;
+    }
+
+    .hero-sub strong {
+      color: var(--text);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(135deg, var(--cta), var(--cta-hover));
+      color: var(--cta-text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      padding: 17px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      text-align: center;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(251, 191, 36, 0.32);
+    }
+
+    .micro-trust {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Book Mockup */
+    .mockup-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .book-mockup {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      padding: 14px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(17, 24, 39, 0.95));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(99, 102, 241, 0.16);
+    }
+
+    .book-mockup img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .book-badge {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1px solid var(--cta);
+      color: var(--cta-hover);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #A5B4FC;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Comparison / Math */
+    .math-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .math-card.highlight {
+      border-color: var(--cta);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--surface));
+    }
+
+    .math-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .math-value {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .math-value.bad {
+      color: #FCA5A5;
+    }
+
+    .math-value.mid {
+      color: #FCD34D;
+    }
+
+    .math-value.good {
+      color: #34D399;
+    }
+
+    .math-box {
+      margin-top: 24px;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .math-box p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .math-box strong {
+      color: var(--text);
+    }
+
+    /* Offer Section */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .offer-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .offer-main {
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.1), var(--surface));
+      border: 2px solid var(--cta);
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .price-anchor {
+      color: var(--muted);
+      font-size: 1rem;
+      text-decoration: line-through;
+    }
+
+    .price-main {
+      font-size: clamp(2.4rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--cta-hover);
+      line-height: 1.05;
+      margin: 6px 0 10px;
+    }
+
+    .offer-list {
+      list-style: none;
+      margin: 20px 0 26px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .offer-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .check-icon {
+      color: var(--success);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .bumps-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .bump-card {
+      background: var(--surface);
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .bump-tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--cta-hover);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .bump-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .bump-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Veja por Dentro */
+    .previews-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .previews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .previews-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .preview-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .preview-caption strong {
+      display: block;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    /* Guarantee */
+    .guarantee-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guarantee-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: '+';
+      color: var(--cta-hover);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+    }
+
+    details[open] summary::after {
+      content: '−';
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      text-align: center;
+      padding: 72px 0;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14), transparent 55%);
+    }
+
+    .final-cta h2 {
+      font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .final-cta .cta-btn {
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--cta-hover);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Mithras HUB</span>
+      </a>
+      <a href="#oferta" class="topbar-cta mono">R$ 9,90 • Garantir Guia</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag-pill mono">GUIA PRÁTICO ILUSTRADO • 32 PÁGINAS • ACESSO IMEDIATO</span>
+          <h1>Cozinhe as marmitas da semana inteira em <span>2 horas</span> e pare de gastar R$ 45 por almoço no delivery.</h1>
+          <p class="hero-sub">
+            O método passo a passo de cozinha em lote para preparar 10 refeições saborosas em um único turno, congelar sem criar piscina de água e economizar de <strong>R$ 397 a R$ 800 por mês</strong> — mesmo com cozinha pequena e sem comer a mesma comida todo dia.
+          </p>
+          <a href="https://pay.cakto.com.br/s8ojzvq_1459353" class="cta-btn cta-checkout" target="_blank" rel="noopener noreferrer">
+            Quero meu guia por R$ 9,90
+          </a>
+          <div class="micro-trust">
+            <span>✓ Entrega automática por e-mail via Cakto (Pix ou Cartão)</span>
+            <span>•</span>
+            <span>✓ Garantia incondicional de 7 dias</span>
+          </div>
+        </div>
+
+        <div class="mockup-wrap">
+          <div class="book-mockup">
+            <img src="capa.jpeg" alt="Capa do ebook Marmitas Práticas da Semana da Mithras HUB" loading="eager" />
+            <div class="book-badge mono">32 PÁGS + 9 INFOGRÁFICOS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 Veja por Dentro (Tangibilização Visual) -->
+    <section id="veja-por-dentro">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker mono">VEJA POR DENTRO DO PDF • PÁGINAS REAIS</span>
+          <h2>Material direto ao ponto para consultar direto no celular</h2>
+        </div>
+        <div class="previews-grid">
+          <figure class="preview-card">
+            <img src="previews/previa-metodo-120min.png" alt="Prévia da página do Método 120 Minutos no ebook" loading="lazy" />
+            <figcaption class="preview-caption">
+              <strong>Cronômetro de 120 Minutos</strong>
+              Ordem exata de fogão, forno e pressão para não perder tempo na pia.
+            </figcaption>
+          </figure>
+          <figure class="preview-card">
+            <img src="previews/previa-cardapios.png" alt="Prévia dos cardápios prontos da semana" loading="lazy" />
+            <figcaption class="preview-caption">
+              <strong>Cardápios Prontos</strong>
+              Opções econômicas, fitness e família com porções calculadas.
+            </figcaption>
+          </figure>
+          <figure class="preview-card">
+            <img src="previews/previa-27-combinacoes.png" alt="Prévia da matriz de 27 combinações sem enjoar" loading="lazy" />
+            <figcaption class="preview-caption">
+              <strong>Matriz de 27 Combinações</strong>
+              Misture bases, proteínas e molhos para variar a semana inteira.
+            </figcaption>
+          </figure>
+          <figure class="preview-card">
+            <img src="previews/previa-validade-congelamento.png" alt="Prévia do semáforo de congelamento e tabela de validade" loading="lazy" />
+            <figcaption class="preview-caption">
+              <strong>Semáforo do Congelamento</strong>
+              O que congela perfeito, o que exige cuidado e o que evitar.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dores Principais -->
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker mono">POR QUE QUASE TODO MUNDO DESISTE NA 2ª SEMANA</span>
+          <h2>O problema nunca foi falta de disciplina. Foi falta de método.</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-num mono">01</div>
+            <h3>Delivery no impulso às 20h</h3>
+            <p>Você chega sem energia, abre o aplicativo e gasta R$ 40 a R$ 55 em uma única refeição. No fim do mês, a fatura assusta.</p>
+          </article>
+          <article class="card">
+            <div class="card-num mono">02</div>
+            <h3>Domingo inteiro preso na pia</h3>
+            <p>Sem ordem de preparo, fazer marmita vira uma maratona de 5 horas com montanha de panelas sujas.</p>
+          </article>
+          <article class="card">
+            <div class="card-num mono">03</div>
+            <h3>Comida aguada na quarta-feira</h3>
+            <p>Legumes cozidos demais e potes tampados quentes viram cristais de gelo e purê sem gosto ao descongelar.</p>
+          </article>
+          <article class="card">
+            <div class="card-num mono">04</div>
+            <h3>Enjoo do "frango com batata-doce"</h3>
+            <p>Comer exatamente o mesmo prato 5 dias seguidos faz você abandonar os potes e voltar para o aplicativo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Prova Matemática -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker mono">NA PONTA DO LÁPIS</span>
+          <h2>1 único delivery paga quase 5 marmitas completas da sua semana</h2>
+        </div>
+        <div class="grid-3">
+          <div class="math-card">
+            <span class="math-label">1 Almoço no Delivery</span>
+            <div class="math-value bad mono">R$ 45,00</div>
+            <p class="math-label">Por refeição + taxa de entrega</p>
+          </div>
+          <div class="math-card">
+            <span class="math-label">1 Almoço em Restaurante por Quilo</span>
+            <div class="math-value mid mono">R$ 28,00</div>
+            <p class="math-label">Por refeição fora de casa</p>
+          </div>
+          <div class="math-card highlight">
+            <span class="math-label">1 Marmita Caseira pelo Método</span>
+            <div class="math-value good mono">R$ 8,50</div>
+            <p class="math-label">Refeição completa de 400 g</p>
+          </div>
+        </div>
+        <div class="math-box">
+          <p>
+            <strong>Conta aberta de supermercado (10 marmitas):</strong> 1,5 kg de sobrecoxa ou peito de frango (~R$ 26) + 1 kg de carne moída (~R$ 32) + 1 kg de arroz e 500 g de feijão (~R$ 12) + 1,5 kg de legumes da estação (~R$ 15) = <strong class="mono">R$ 85,00 para 10 refeições</strong>. Trocando apenas 15 refeições fora por mês (<span class="mono">R$ 525,00</span>) por marmitas caseiras (<span class="mono">R$ 127,50</span>), sobram <strong class="mono">R$ 397,50/mês</strong> para uma pessoa — ou quase <strong class="mono">R$ 800,00/mês</strong> para um casal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Módulos -->
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker mono">POR DENTRO DO GUIA • 32 PÁGINAS + 9 INFOGRÁFICOS</span>
+          <h2>Tudo organizado em 4 módulos diretos para aplicar neste fim de semana</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-num mono">M1</div>
+            <h3>Compras Inteligentes, Potes e Montagem Sem Balança (Págs. 4–9)</h3>
+            <p>Lista enxuta de proteínas e legumes que congelam bem, guia de potes (vidro vs. plástico livre de BPA), os 3 temperos base e a regra visual do prato dividido sem precisar pesar comida.</p>
+          </article>
+          <article class="card">
+            <div class="card-num mono">M2</div>
+            <h3>A Regra dos 120 Minutos &amp; 27 Combinações (Págs. 10–17)</h3>
+            <p>Cronômetro minuto a minuto (do minuto 0 ao 120) usando forno, pressão e fogão em paralelo, 3 cardápios completos (Econômico, Fitness e Família), branqueamento com gelo e matriz de 27 combinações.</p>
+          </article>
+          <article class="card">
+            <div class="card-num mono">M3</div>
+            <h3>Congelamento Sem Aguar e Tabela de Validade (Págs. 18–23)</h3>
+            <p>Fluxograma exato para evitar cristais de gelo, jeito certo de descongelar no micro-ondas, panela ou Airfryer sem ressecar, tabela completa de validade e o Semáforo do que nunca congelar.</p>
+          </article>
+          <article class="card">
+            <div class="card-num mono">M4</div>
+            <h3>Variedade, Salada de Pote e Renda Extra (Págs. 24–31)</h3>
+            <p>6 truques de finalização na hora de comer, salada de pote invertida que dura 4 dias, organização PEPS da geladeira, plano de 4 semanas e passo a passo para vender kits semanais.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Oferta & Order Bumps -->
+    <section id="oferta">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker mono">OFERTA DE LANÇAMENTO • ACESSO IMEDIATO</span>
+          <h2>Menos que um lanche para economizar o ano inteiro</h2>
+        </div>
+        <div class="offer-grid">
+          <div class="offer-main">
+            <span class="price-anchor mono">De R$ 47,00 por apenas</span>
+            <div class="price-main mono">R$ 9,90</div>
+            <p class="math-label">Pagamento único • Pix ou Cartão na Cakto</p>
+            <ul class="offer-list">
+              <li><span class="check-icon">✓</span><span>Ebook completo <strong>Marmitas Práticas da Semana</strong> (32 páginas ilustradas em PDF)</span></li>
+              <li><span class="check-icon">✓</span><span>9 infográficos, fluxogramas e tabelas visuais prontas para consultar no celular</span></li>
+              <li><span class="check-icon">✓</span><span>Checklists de compras, produção em 120 minutos e congelamento seguro</span></li>
+              <li><span class="check-icon">✓</span><span>Entrega automática no seu e-mail logo após a confirmação</span></li>
+            </ul>
+            <a href="https://pay.cakto.com.br/s8ojzvq_1459353" class="cta-btn cta-checkout" target="_blank" rel="noopener noreferrer">
+              Quero garantir meu guia por R$ 9,90
+            </a>
+          </div>
+
+          <div class="bumps-stack">
+            <div class="bump-card">
+              <span class="bump-tag mono">ORDER BUMP 1 • + R$ 8,00 NO CHECKOUT</span>
+              <h3>Kit Lista de Compras Inteligente &amp; Etiquetas Imprimíveis</h3>
+              <p>4 listas semanais organizadas por corredor do mercado + cartela de etiquetas prontas com nome do prato, data e validade para colar nos potes sem esquecer nada no freezer.</p>
+            </div>
+            <div class="bump-card">
+              <span class="bump-tag mono">ORDER BUMP 2 • + R$ 7,00 NO CHECKOUT</span>
+              <h3>15 Molhos e Temperos Caseiros para Nunca Enjoar da Marmita</h3>
+              <p>Receitas de 5 minutos (chimichurri, pesto prático, mostarda e mel, molho de iogurte com ervas e mais) para transformar a mesma proteína em pratos diferentes durante a semana.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Garantia -->
+    <section class="section-alt">
+      <div class="container">
+        <div class="guarantee-box">
+          <span class="guarantee-badge mono">✓ RISCO ZERO • GARANTIA INCONDICIONAL DE 7 DIAS</span>
+          <h3>Teste o método na sua próxima ida ao mercado</h3>
+          <p style="color: var(--muted);">
+            Baixe o guia, teste o cronômetro de 2 horas e confira as receitas. Se dentro de 7 dias você sentir que o método não facilitou sua rotina nem gerou economia real, basta solicitar o reembolso direto pela plataforma da Cakto e devolvemos 100% dos seus <span class="mono">R$ 9,90</span>, sem burocracia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker mono">DÚVIDAS FREQUENTES</span>
+          <h2>Perguntas rápidas antes de garantir seu guia</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Como recebo o ebook após o pagamento?</summary>
+            <p>A entrega é automática pela Cakto. Assim que o Pix ou cartão for confirmado, o link para baixar o PDF completo de 32 páginas chega direto no seu e-mail.</p>
+          </details>
+          <details>
+            <summary>Funciona para quem tem fogão pequeno ou cozinha minúscula?</summary>
+            <p>Sim. O método explica como usar panela elétrica ou Airfryer em conjunto com 1 ou 2 bocas de fogão para finalizar tudo em cerca de 2 horas.</p>
+          </details>
+          <details>
+            <summary>Os ingredientes são caros ou difíceis de achar?</summary>
+            <p>Não. Os cardápios usam alimentos comuns de qualquer supermercado ou feira (sobrecoxa, acém/patinho, arroz, feijão, abóbora, brócolis, cenoura e abobrinha).</p>
+          </details>
+          <details>
+            <summary>Preciso saber cozinhar bem?</summary>
+            <p>Não. Todo o preparo é guiado passo a passo, com tempos exatos, ordem das panelas e alertas do que evitar para nada queimar ou ficar aguado.</p>
+          </details>
+          <details>
+            <summary>E se eu morar sozinho e não quiser comer marmita toda noite?</summary>
+            <p>Você pode congelar apenas os 5 almoços da semana e usar as 5 bases coringas do Módulo 2 para montar jantares frescos em 5 minutos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA Final -->
+    <section class="final-cta section-alt">
+      <div class="container">
+        <h2>2 horas no domingo = 5 dias de economia, saúde e paz na semana.</h2>
+        <a href="https://pay.cakto.com.br/s8ojzvq_1459353" class="cta-btn cta-checkout" target="_blank" rel="noopener noreferrer">
+          Baixar Marmitas Práticas da Semana por R$ 9,90
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Mithras HUB • <a href="https://www.instagram.com/mithrashub/" target="_blank" rel="noopener noreferrer">@mithrashub</a> • <a href="https://mithrashub.vercel.app" target="_blank" rel="noopener noreferrer">mithrashub.vercel.app</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const CAKTO_CHECKOUT_URL = 'https://pay.cakto.com.br/s8ojzvq_1459353';
+
+    (function () {
+      var search = window.location.search || '';
+      var links = document.querySelectorAll('.cta-checkout');
+      links.forEach(function (el) {
+        if (!search) {
+          el.setAttribute('href', CAKTO_CHECKOUT_URL);
+          return;
+        }
+        var separator = CAKTO_CHECKOUT_URL.indexOf('?') === -1 ? '?' : '&';
+        el.setAttribute('href', CAKTO_CHECKOUT_URL + separator + search.replace(/^\?/, ''));
+      });
+    })();
+  </script>
+</body>
+</html>
